@@ -1,25 +1,9 @@
 # psychic-octo-sniffle
 
-Colab notebook for running ComfyUI, with an optional Claude-assisted parameter tuner.
-
-## Claude-assisted tuning (images never go to Claude)
-
-The last cells of `Comfyui_notbook_Claude.ipynb` tune ComfyUI values (steps, cfg, denoise, and so on) with Claude, without ever sending it an image. This matters if your outputs may contain nudity.
-
-1. Each render is scored **locally** (`tuner/scoring.py`): sharpness, brightness, contrast, and optionally CLIP prompt similarity.
-2. A local NSFW classifier (`tuner/gate.py`) labels every render `sfw` or `nsfw`. It **fails closed**: an error or a missing label counts as `nsfw`.
-3. Claude receives only JSON (parameters, metrics, optional human ranks) and replies with the next parameters, which are clamped to your bounds (`tuner/optimizer.py`). `assert_text_only` rejects any request containing a non-text block.
-4. You rank the outputs yourself in a blurred thumbnail grid (`tuner/review.py`). Ranks are saved to `results.csv` and fed back to Claude as numbers.
-
-Setup: put your Anthropic key in Colab Secrets as `ANTHROPIC_API_KEY`, export your workflow with **Save (API Format)**, then run the cells in order.
-
-Limits: numeric metrics are a weaker signal than judging images, so treat your own ranking as the ground truth. NSFW classifiers are imperfect, which is why nothing is sent by default.
+Colab notebook for running ComfyUI (Google Drive storage, ComfyUI-Manager, cloudflared / localtunnel / iframe launch options).
 
 ## Development
 
 ```bash
-pip install black pytest requests pillow numpy
-black --check tuner tests
 npx prettier --check README.md
-python -m pytest
 ```
